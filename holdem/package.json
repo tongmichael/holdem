@@ -1,0 +1,10 @@
+{
+  "name": "holdem",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8090",
+    "check": "node tools/ai-check.mjs && node tools/sim.mjs",
+    "review": "node tools/bot-review.mjs"
+  }
+}

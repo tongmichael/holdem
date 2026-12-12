@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>德州扑克 · 金殿赌场</title>
+<link rel="stylesheet" href="css/table.css?v=7" />
+</head>
+<body>
+<p class="house">金殿赌场</p>
+<div class="fit">
+  <div id="table" class="table">
+    <div class="mid">
+      <div id="pot" class="pot"></div>
+      <div id="board" class="board"></div>
+      <p id="banner" class="banner"></p>
+    </div>
+    <div id="bets"></div>
+    <div id="seats"></div>
+  </div>
+</div>
+
+<button id="menuBtn" type="button" aria-label="打开菜单">
+  <span class="menu-btn-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+      <circle cx="12" cy="12" r="8.2" />
+      <circle cx="12" cy="12" r="3.2" />
+      <path d="M12 3.8v2.4M12 17.8v2.4M3.8 12h2.4M17.8 12h2.4" />
+    </svg>
+  </span>
+  <span>厅务</span>
+</button>
+
+<div id="dock" class="dock" hidden></div>
+
+<div id="gate" class="gate" hidden>
+  <div class="gate-card panel-rise">
+    <p class="panel-kicker">本局落幕</p>
+    <h2>筹码已空</h2>
+    <p class="panel-lead">牌桌还在，今晚随时可以再入座。</p>
+    <div class="gate-actions">
+      <button id="rebuyBtn" type="button">再买一手 · 续战</button>
+      <button id="restartBtn" type="button">回大厅重开</button>
+    </div>
+  </div>
+</div>
+
+<div id="intro" class="intro">
+  <video id="introVideo" src="assets/intro.mp4" playsinline muted autoplay></video>
+  <div class="intro-veil"></div>
+  <div class="intro-copy">
+    <p class="intro-brand">金殿赌场</p>
+    <p class="intro-sub">无限注德州扑克</p>
+  </div>
+  <button id="introSkip" type="button">跳过开场</button>
+</div>
+
+<div id="lobby" class="lobby" hidden>
+  <div class="lobby-card panel-rise">
+    <p class="lobby-kicker">金殿赌场 · 私人牌局</p>
+    <h1>落座之前</h1>
+    <p class="lobby-lead">选好筹码与对手强度，灯光一亮便开牌。</p>
+
+    <fieldset class="choice">
+      <legend>买入金额</legend>
+      <div class="choice-grid buyin-grid">
+        <label class="choice-tile">
+          <input type="radio" name="buyin" value="1000" />
+          <span class="tile-title">轻注</span>
+          <span class="tile-value">1,000</span>
+          <span class="tile-note">热身局</span>
+        </label>
+        <label class="choice-tile">
+          <input type="radio" name="buyin" value="2000" checked />
+          <span class="tile-title">标准</span>
+          <span class="tile-value">2,000</span>
+          <span class="tile-note">推荐</span>
+        </label>
+        <label class="choice-tile">
+          <input type="radio" name="buyin" value="100000" />
+          <span class="tile-title">豪赌</span>
+          <span class="tile-value">100,000</span>
+          <span class="tile-note">深筹码</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="choice">
+      <legend>难度等级</legend>
+      <div class="choice-stack">
+        <label class="choice-row">
+          <input type="radio" name="difficulty" value="easy" />
+          <span class="row-badge">初</span>
+          <span class="row-body">
+            <span class="row-title">初级 · 温柔局</span>
+            <span class="row-desc">对手偏紧、诈唬少，适合熟悉节奏与牌型。</span>
+          </span>
+        </label>
+        <label class="choice-row">
+          <input type="radio" name="difficulty" value="medium" checked />
+          <span class="row-badge">中</span>
+          <span class="row-body">
+            <span class="row-title">中级 · 牌桌常态</span>
+            <span class="row-desc">紧松凶各有脾气，接近真实六人桌体感。</span>
+          </span>
+        </label>
+        <label class="choice-row">
+          <input type="radio" name="difficulty" value="hard" />
+          <span class="row-badge">高</span>
+          <span class="row-body">
+            <span class="row-title">高级 · 高压陪练</span>
+            <span class="row-desc">防守更宽、加注更凶，决策接近主流思路。</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+
+    <button id="lobbyStart" type="button">入座开打</button>
+  </div>
+</div>
+
+<dialog id="menu" class="sheet">
+  <form method="dialog" class="sheet-form">
+    <header class="sheet-head">
+      <p class="panel-kicker">桌边服务</p>
+      <h2>厅务菜单</h2>
+    </header>
+
+    <label class="sheet-field">
+      <span class="field-label">
+        <span class="field-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h16M8 7h8M10 17h4"/></svg>
+        </span>
+        出牌节奏
+      </span>
+      <select id="speed">
+        <option value="1100">慢 · 看清每一手</option>
+        <option value="700" selected>正常 · 舒适对局</option>
+        <option value="280">快 · 连打多手</option>
+      </select>
+    </label>
+
+    <div class="menu-actions">
+      <button id="rulesBtn" type="button" class="menu-action">
+        <span class="action-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 4h10v16H7z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+        </span>
+        <span class="action-text">
+          <strong>牌局规则</strong>
+          <small>牌型、盲注与快捷键</small>
+        </span>
+      </button>
+      <button id="newGame" type="button" class="menu-action accent">
+        <span class="action-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
+        <span class="action-text">
+          <strong>新开一局</strong>
+          <small>回到大厅重选买入与难度</small>
+        </span>
+      </button>
+      <button value="close" class="menu-action ghost">
+        <span class="action-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 6l-6 6 6 6"/></svg>
+        </span>
+        <span class="action-text">
+          <strong>返回牌桌</strong>
+          <small>关掉菜单继续打</small>
+        </span>
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="rules" class="sheet">
+  <form method="dialog" class="sheet-form">
+    <header class="sheet-head">
+      <p class="panel-kicker">入门须知</p>
+      <h2>无限注德州</h2>
+    </header>
+    <div class="rules-body">
+      <p>每人两张底牌，桌上陆续发出五张公共牌。用任意五张组成最好牌型，大者收池。</p>
+      <ul class="rank-list">
+        <li>皇家同花顺</li><li>同花顺</li><li>四条</li><li>葫芦</li><li>同花</li>
+        <li>顺子</li><li>三条</li><li>两对</li><li>一对</li><li>高牌</li>
+      </ul>
+      <p>本桌小盲 <strong>10</strong>、大盲 <strong>20</strong>。开局可自选买入与难度；轮到你时，底部才会亮出弃牌、跟注与加注。</p>
+      <p class="hotkeys">快捷键：<kbd>F</kbd> 弃牌 · <kbd>C</kbd> 过牌/跟注 · <kbd>R</kbd> 最小加注 · <kbd>A</kbd> 全下</p>
+    </div>
+    <button value="close" class="sheet-primary">我准备好了</button>
+  </form>
+</dialog>
+
+<script type="module" src="js/main.js?v=7"></script>
+</body>
+</html>
